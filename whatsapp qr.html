@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp QR Generator - Worldwide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #075E54, #128C7E);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            text-align: center;
+            max-width: 480px;
+            width: 100%;
+        }
+        h1 {
+            color: #075E54;
+            margin-bottom: 5px;
+            font-size: 28px;
+        }
+        .sub {
+            color: #888;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .input-group label {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .input-group select,
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+            background: white;
+        }
+        .input-group select:focus,
+        .input-group input:focus {
+            border-color: #25D366;
+        }
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+        .row .input-group {
+            flex: 1;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #25D366;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #1DA851;
+            transform: scale(1.02);
+        }
+        .qr-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 16px;
+            display: none;
+        }
+        .qr-box img {
+            width: 200px;
+            height: 200px;
+            border-radius: 12px;
+            border: 3px solid #25D366;
+        }
+        .qr-box .info {
+            margin-top: 12px;
+        }
+        .qr-box .info .country-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #075E54;
+        }
+        .qr-box .info .number-display {
+            font-size: 16px;
+            color: #555;
+            background: #e9ecef;
+            padding: 8px 16px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+        .qr-box .info .wa-link {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #888;
+            word-break: break-all;
+            background: #fff;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+        .error {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+        .footer {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #e9ecef;
+            font-size: 14px;
+            color: #075E54;
+            font-weight: 600;
+        }
+        .footer span {
+            color: #25D366;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📱 WhatsApp QR</h1>
+    <p class="sub">Select country & enter number — QR will be generated</p>
+
+    <div class="row">
+        <div class="input-group">
+            <label>🌍 Country</label>
+            <select id="countrySelect">
+                <option value="92">🇵🇰 Pakistan (+92)</option>
+                <option value="91">🇮🇳 India (+91)</option>
+                <option value="880">🇧🇩 Bangladesh (+880)</option>
+                <option value="1">🇺🇸 USA (+1)</option>
+                <option value="44">🇬🇧 UK (+44)</option>
+                <option value="61">🇦🇺 Australia (+61)</option>
+                <option value="81">🇯🇵 Japan (+81)</option>
+                <option value="86">🇨🇳 China (+86)</option>
+                <option value="49">🇩🇪 Germany (+49)</option>
+                <option value="33">🇫🇷 France (+33)</option>
+                <option value="39">🇮🇹 Italy (+39)</option>
+                <option value="34">🇪🇸 Spain (+34)</option>
+                <option value="55">🇧🇷 Brazil (+55)</option>
+                <option value="82">🇰🇷 South Korea (+82)</option>
+                <option value="7">🇷🇺 Russia (+7)</option>
+                <option value="27">🇿🇦 South Africa (+27)</option>
+                <option value="20">🇪🇬 Egypt (+20)</option>
+                <option value="966">🇸🇦 Saudi Arabia (+966)</option>
+                <option value="971">🇦🇪 UAE (+971)</option>
+                <option value="60">🇲🇾 Malaysia (+60)</option>
+                <option value="62">🇮🇩 Indonesia (+62)</option>
+                <option value="63">🇵🇭 Philippines (+63)</option>
+                <option value="64">🇳🇿 New Zealand (+64)</option>
+                <option value="46">🇸🇪 Sweden (+46)</option>
+                <option value="47">🇳🇴 Norway (+47)</option>
+                <option value="45">🇩🇰 Denmark (+45)</option>
+                <option value="358">🇫🇮 Finland (+358)</option>
+                <option value="31">🇳🇱 Netherlands (+31)</option>
+                <option value="32">🇧🇪 Belgium (+32)</option>
+                <option value="41">🇨🇭 Switzerland (+41)</option>
+                <option value="43">🇦🇹 Austria (+43)</option>
+                <option value="351">🇵🇹 Portugal (+351)</option>
+                <option value="30">🇬🇷 Greece (+30)</option>
+                <option value="90">🇹🇷 Turkey (+90)</option>
+                <option value="98">🇮🇷 Iran (+98)</option>
+                <option value="92">🇵🇰 Pakistan (+92)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>📞 WhatsApp Number (without country code)</label>
+        <input type="text" id="phoneInput" placeholder="e.g. 3001234567" maxlength="15">
+    </div>
+
+    <button onclick="generateQR()">✨ Generate QR</button>
+
+    <div id="errorMsg" class="error">⚠️ Please enter a valid number!</div>
+
+    <div class="qr-box" id="qrBox">
+        <img id="qrImage" src="" alt="QR Code">
+        <div class="info">
+            <div class="country-name" id="countryDisplay">🌍 Country</div>
+            <div class="number-display" id="numberDisplay">📞 Number</div>
+            <div class="wa-link" id="waLinkDisplay">🔗 Link</div>
+        </div>
+    </div>
+
+    <div class="footer">✨ Created by <span>Abban</span></div>
+</div>
+
+<script>
+    function generateQR() {
+        let countryCode = document.getElementById('countrySelect').value;
+        let countryName = document.getElementById('countrySelect').selectedOptions[0].text;
+        let input = document.getElementById('phoneInput').value.trim();
+        let errorMsg = document.getElementById('errorMsg');
+        let qrBox = document.getElementById('qrBox');
+        let qrImage = document.getElementById('qrImage');
+        let countryDisplay = document.getElementById('countryDisplay');
+        let numberDisplay = document.getElementById('numberDisplay');
+        let waDisplay = document.getElementById('waLinkDisplay');
+
+        if (input === '') {
+            errorMsg.textContent = '⚠️ Please enter a WhatsApp number!';
+            errorMsg.style.display = 'block';
+            qrBox.style.display = 'none';
+            return;
+        }
+
+        let digits = input.replace(/\D/g, '');
+
+        if (digits.length < 5 || digits.length > 15) {
+            errorMsg.textContent = '⚠️ Please enter a valid number (5-15 digits)!';
+            errorMsg.style.display = 'block';
+            qrBox.style.display = 'none';
+            return;
+        }
+
+        errorMsg.style.display = 'none';
+
+        let fullNumber = countryCode + digits;
+        let waLink = 'https://wa.me/' + fullNumber;
+        let qrURL = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(waLink);
+
+        qrImage.src = qrURL;
+        countryDisplay.textContent = '🌍 ' + countryName;
+        numberDisplay.textContent = '📞 +' + fullNumber;
+        waDisplay.textContent = '🔗 ' + waLink;
+        qrBox.style.display = 'block';
+    }
+
+    document.getElementById('phoneInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            generateQR();
+        }
+    });
+</script>
+
+</body>
+</html>
